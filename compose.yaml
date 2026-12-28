@@ -1,0 +1,11 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Containerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      # Sviluppo: modifichi src/ e ricarichi il browser (:Z per SELinux su Fedora/RHEL)
+      - ./src:/usr/share/nginx/html:ro,Z
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro,Z
